@@ -108,7 +108,7 @@ def cmd_list(args, out: Out) -> int:
         return 0
     if usb_error:
         out.info(f"USB 목록을 읽지 못했습니다: {usb_error['error']}\n  → {usb_error['hint']}")
-    if not devices:
+    if not devices and not usb_error:
         out.info("연결된 FT2232H(0403:6010) 장치가 없습니다.")
     for d in devices:
         tag = "BARAM-FTDI-JTAG" if d["is_baram"] else (d["product"] or "EEPROM 미설정 또는 다른 FT2232H")
@@ -338,7 +338,8 @@ def _shq(s: str) -> str:
 
 
 def _gdb_cmds(args) -> list[str]:
-    return [f"gdb port {args.gdb_port}", f"telnet port {args.telnet_port}", "tcl port disabled"]
+    # OpenOCD 0.12.0은 gdb_port 형식만 안다 (최신판도 이 형식을 계속 받음)
+    return [f"gdb_port {args.gdb_port}", f"telnet_port {args.telnet_port}", "tcl_port disabled"]
 
 
 def cmd_hpm(args, out: Out) -> int:

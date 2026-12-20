@@ -78,6 +78,13 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 - \* R1.0 실크에는 CN3 2번(SWDIO) 표기가 빠져 있습니다. 회로도 기준으로 SWDIO는 TDO 넷(ADBUS2 + 버퍼 U3)에, SWCLK는 TCK에 연결됩니다.
 - 핀맵 그림은 [docs/images/gen_pinout.py](docs/images/gen_pinout.py)로 만듭니다. 핀을 고치면 이 스크립트와 위 표를 함께 고칩니다.
 
+## R1.0 알려진 사항
+
+| 항목 | 내용 | 대응 |
+|---|---|---|
+| ACT·USR LED가 희미하게 켜짐 | USB를 꽂은 직후 ACBUS4·ACBUS5가 내부 풀업(약 75kΩ) 입력 상태라 LED에 약 20µA가 흐릅니다. OpenOCD를 한 번 실행하면 핀이 Low로 고정되어 꺼집니다. 동작에는 영향 없음 | 다음 리비전에서 LED 선마다 GND로 10kΩ 풀다운 추가 |
+| CN3(SWD) 2번 실크 누락 | 6핀인데 실크 표기는 5개(TX RX GND TCK 3V3)이고 2번 SWDIO가 빠져 있습니다 | 다음 리비전 실크에 SWDIO 추가 |
+
 ## 폴더 구성
 
 ```
@@ -180,6 +187,15 @@ python3 software/tools/baram.py swd debug target/stm32f4x.cfg
 ```
 
 리셋 핀이 없으므로 소프트웨어 리셋을 씁니다. JTAG(CN1)와 SWD(CN3)는 신호를 공유하므로 한 번에 하나만 연결합니다.
+
+- 확인된 타깃: STM32H5 (Cortex-M33, DPIDR `0x6ba02477`).
+- Homebrew OpenOCD 0.12.0에는 `target/stm32h5x.cfg`가 없습니다. STM32H5를 플래시하려면 이 설정이 들어 있는 최신 OpenOCD(xPack 0.12.0+dev 이후, 또는 소스 빌드)를 쓰세요. 접속 확인만 할 때는 아래처럼 일반 Cortex-M33 설정으로도 됩니다.
+  ```tcl
+  source [find target/swj-dp.tcl]
+  swj_newdap stm32h5 cpu -expected-id 0
+  dap create stm32h5.dap -chain-position stm32h5.cpu
+  target create stm32h5.cpu cortex_m -dap stm32h5.dap -ap-num 1
+  ```
 
 ## 5. ESP32 다운로드 (채널 B, CN2·H5)
 
