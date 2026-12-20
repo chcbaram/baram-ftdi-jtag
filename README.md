@@ -15,6 +15,69 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 - 보드 설명(블록도, 커넥터 핀맵, 동작 원리): <https://claude.ai/artifact/L26kGEZwMS9H4k7LvTErBG>
 - 회로도: [hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf](hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf)
 
+## 커넥터 핀맵
+
+<a href="docs/images/pinout.svg"><img src="docs/images/pinout.svg" width="900" alt="BARAM-FTDI-JTAG R1.0 커넥터 핀맵. 위쪽 H5·CN2 ESP32, 오른쪽 CN3 SWD와 CN1 JTAG, 신호 종류별 색 구분"></a>
+
+`T_TX`/`T_RX`는 **타깃 기준** 이름입니다. 타깃의 TX를 `T_TX`에, RX를 `T_RX`에 그대로 연결하면 되고 크로스 케이블은 필요 없습니다. UART는 채널 B 하나를 모든 커넥터가 함께 씁니다. `3V3` 핀은 SW1(3V3_O)을 거친 타깃용 3.3V이고, `5V` 핀은 USB VBUS 직결입니다.
+
+<table>
+<tr><th>CN1 · JTAG (1.25mm 10핀)</th><th>CN3 · SWD (1.25mm 6핀)</th><th>H5 · ESP32 (2.54mm 1×7)</th><th>CN2 · ESP32 (1.25mm 6핀)</th></tr>
+<tr valign="top"><td>
+
+| 핀 | 신호 |
+|---|---|
+| 1 | 3V3 |
+| 2 | TDO |
+| 3 | TDI |
+| 4 | TCK |
+| 5 | TMS |
+| 6 | TRST |
+| 7 | T_RX |
+| 8 | T_TX |
+| 9, 10 | GND |
+
+</td><td>
+
+| 핀 | 신호 |
+|---|---|
+| 1 | 3V3 |
+| 2 | SWDIO\* |
+| 3 | SWCLK |
+| 4 | GND |
+| 5 | T_RX |
+| 6 | T_TX |
+
+</td><td>
+
+| 핀 | 신호 |
+|---|---|
+| 1 | 5V |
+| 2 | 3V3 |
+| 3 | GND |
+| 4 | T_TX |
+| 5 | T_RX |
+| 6 | EN |
+| 7 | BOOT |
+
+</td><td>
+
+| 핀 | 신호 |
+|---|---|
+| 1 | 5V |
+| 2 | GND |
+| 3 | T_TX |
+| 4 | T_RX |
+| 5 | EN |
+| 6 | BOOT |
+
+</td></tr>
+</table>
+
+- CN1은 HPM5361 타깃 보드의 J1(Molex 53261-1071)과 같은 핀맵이라 1:1 케이블로 연결합니다. JTAG(CN1)와 SWD(CN3)는 신호를 공유하므로 한 번에 하나만 연결합니다.
+- \* R1.0 실크에는 CN3 2번(SWDIO) 표기가 빠져 있습니다. 회로도 기준으로 SWDIO는 TDO 넷(ADBUS2 + 버퍼 U3)에, SWCLK는 TCK에 연결됩니다.
+- 핀맵 그림은 [docs/images/gen_pinout.py](docs/images/gen_pinout.py)로 만듭니다. 핀을 고치면 이 스크립트와 위 표를 함께 고칩니다.
+
 ## 폴더 구성
 
 ```
@@ -26,7 +89,7 @@ software/
   setup/udev/             Linux 권한 규칙
   setup/vscode/           VS Code(Cortex-Debug) launch.json 예제
   tests/                  장치 없이 도는 테스트
-docs/                     수동 절차 (Windows FT_PROG), 보드 사진
+docs/                     수동 절차 (Windows FT_PROG), 보드 사진·핀맵 그림
 agent/skills/             Claude Code 스킬
 .claude-plugin/           Claude Code 플러그인 정의
 ```
