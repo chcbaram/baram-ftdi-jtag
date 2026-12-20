@@ -3,6 +3,15 @@
 FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP32 자동 다운로드까지 처리하는 USB 디버거 보드입니다.
 이 저장소에는 회로도와 함께, 보드를 쓰는 데 필요한 **EEPROM 설정 도구**, **OpenOCD 설정 파일**, **Claude Code 플러그인**이 들어 있습니다.
 
+![BARAM-FTDI-JTAG R1.0 보드. 왼쪽 USB-C, 가운데 FT2232HL, 위쪽 ESP32 7핀 헤더와 6핀 커넥터, 오른쪽 SWD와 JTAG 커넥터, 아래쪽 타깃 전원 스위치(3V3_O)](docs/images/board.jpg)
+
+| 위치 | 구성 |
+|---|---|
+| 왼쪽 | USB-C, PWR LED |
+| 위쪽 | ACT·USR LED, EN·BOOT 버튼, ESP32 7핀 헤더(H5), ESP32 6핀 커넥터(CN2) |
+| 오른쪽 | SWD 6핀(CN3), JTAG 10핀(CN1) |
+| 아래쪽 | 타깃 전원 스위치 3V3_O (OFF / ON) |
+
 - 보드 설명(블록도, 커넥터 핀맵, 동작 원리): <https://claude.ai/artifact/L26kGEZwMS9H4k7LvTErBG>
 - 회로도: [hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf](hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf)
 
@@ -17,7 +26,7 @@ software/
   setup/udev/             Linux 권한 규칙
   setup/vscode/           VS Code(Cortex-Debug) launch.json 예제
   tests/                  장치 없이 도는 테스트
-docs/                     수동 절차 (Windows FT_PROG)
+docs/                     수동 절차 (Windows FT_PROG), 보드 사진
 agent/skills/             Claude Code 스킬
 .claude-plugin/           Claude Code 플러그인 정의
 ```
