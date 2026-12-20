@@ -25,8 +25,16 @@ class Port:
     description: str
     board: str = ""            # 같은 보드의 두 채널을 묶는 키 (시리얼 또는 USB 위치)
 
+    @property
+    def role(self) -> Optional[str]:
+        return {"A": "jtag", "B": "uart"}.get(self.channel or "")
+
     def to_dict(self) -> dict:
-        return self.__dict__.copy()
+        d = self.__dict__.copy()
+        d["role"] = self.role
+        if self.role == "jtag":
+            d["warning"] = "JTAG/SWD 전용 채널. OpenOCD가 사용하므로 시리얼 포트로 열지 말 것"
+        return d
 
 
 def _channel_of(p) -> Optional[str]:

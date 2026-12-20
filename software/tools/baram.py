@@ -119,8 +119,9 @@ def cmd_list(args, out: Out) -> int:
         out.info("\n시리얼 포트:")
         for p in ports:
             ch = f"채널 {p['channel']}" if p["channel"] else "채널 ?"
-            uart = "  ← UART(타깃 콘솔·ESP32)" if p["channel"] == "B" else ""
-            out.info(f"  {p['device']}  {ch}  serial={p['serial'] or '-'}{uart}")
+            note = {"A": "  ⚠ JTAG/SWD 전용 (OpenOCD가 사용) · 시리얼 터미널로 열지 마세요",
+                    "B": "  ← UART(타깃 콘솔·ESP32)"}.get(p["channel"], "")
+            out.info(f"  {p['device']}  {ch}  serial={p['serial'] or '-'}{note}")
     return 0
 
 
