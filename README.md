@@ -3,7 +3,7 @@
 FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP32 자동 다운로드까지 처리하는 USB 디버거 보드입니다.
 이 저장소에는 회로도와 함께, 보드를 쓰는 데 필요한 **EEPROM 설정 도구**, **OpenOCD 설정 파일**, **Claude Code 플러그인**이 들어 있습니다.
 
-![BARAM-FTDI-JTAG R1.0 보드. 왼쪽 USB-C, 가운데 FT2232HL, 위쪽 ESP32 7핀 헤더와 6핀 커넥터, 오른쪽 SWD와 JTAG 커넥터, 아래쪽 타깃 전원 스위치(3V3_O)](docs/images/board.jpg)
+<a href="docs/images/board.jpg"><img src="docs/images/board.jpg" width="480" alt="BARAM-FTDI-JTAG R1.0 보드. 왼쪽 USB-C, 가운데 FT2232HL, 위쪽 ESP32 7핀 헤더와 6핀 커넥터, 오른쪽 SWD와 JTAG 커넥터, 아래쪽 타깃 전원 스위치(3V3_O)"></a>
 
 | 위치 | 구성 |
 |---|---|
