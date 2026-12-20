@@ -78,6 +78,56 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 - \* R1.0 실크에는 CN3 2번(SWDIO) 표기가 빠져 있습니다. 회로도 기준으로 SWDIO는 TDO 넷(ADBUS2 + 버퍼 U3)에, SWCLK는 TCK에 연결됩니다.
 - 핀맵 그림은 [docs/images/gen_pinout.py](docs/images/gen_pinout.py)로 만듭니다. 핀을 고치면 이 스크립트와 위 표를 함께 고칩니다.
 
+## 지원 툴
+
+FT2232H의 MPSSE는 비트를 내보내는 장치라서 JTAG/SWD 처리는 각 툴이 PC에서 직접 구현합니다. 그래서 툴마다 지원 범위가 다르고, 이 보드는 **OpenOCD를 기준**으로 씁니다. IDE는 OpenOCD를 GDB 서버로 띄우고 GDB로 붙입니다.
+
+표시: ✅ 지원 · ⚠️ 제한적 · ❌ 미지원 · **확인**은 이 보드로 실제 동작을 확인한 것
+
+### 디버깅·플래시
+
+| 툴 | ARM SWD (CN3) | ARM JTAG | RISC-V JTAG (CN1) | 비고 |
+|---|---|---|---|---|
+| **OpenOCD** | ✅ **확인** (STM32H5) | ✅ | ✅ | 기준 툴. `software/openocd/interface/`의 설정 사용 |
+| GDB 기반 IDE (VS Code Cortex-Debug, CLion, Eclipse, SEGGER Embedded Studio) | ✅ | ✅ | ✅ | OpenOCD GDB 서버(`localhost:3333`)에 접속 |
+| hpm_sdk (HPM5361) | — | — | ✅ | `probes/ft2232.cfg`와 핀 배치가 같음 |
+| probe-rs | ❌ | ✅ | ✅ | FTDI 프로브는 JTAG만 구현 (0.32.0 기준). 리셋 핀 제어 없음 |
+| pyOCD | ⚠️ | ❌ | ❌ | 기본 미지원. 외부 플러그인 [pyocd-mpsse](https://github.com/nattgris/pyocd-mpsse)가 SWD만 지원하며, 이 보드의 SWDIO 출력 허용(/OE, Low일 때 켜짐)에 맞게 고쳐야 함. RISC-V는 pyOCD 자체가 미지원 |
+| Keil MDK, IAR EWARM | ❌ | ❌ | — | CMSIS-DAP·J-Link 등 자체 지원 프로브만 연결 가능 |
+
+- STM32H5: Homebrew OpenOCD 0.12.0에는 `stm32h5x.cfg`와 플래시 드라이버가 없습니다. 접속·디버깅은 [ARM 디버깅](#4-arm-디버깅-swd-cn3)의 최소 설정으로 되고, 플래시 쓰기는 최신 OpenOCD가 필요합니다.
+- JTAG(CN1)와 SWD(CN3)는 신호를 공유하므로 한 번에 하나만 연결합니다.
+
+### UART·ESP32 (채널 B)
+
+| 툴 | 지원 | 비고 |
+|---|---|---|
+| esptool, ESP-IDF(`idf.py`), Arduino IDE, PlatformIO | ✅ | DTR/RTS 자동 리셋으로 다운로드 모드 진입. 포트는 `baram.py esp32 port` |
+| 시리얼 터미널 (screen, minicom, PuTTY, baram-term 등) | ✅ **확인** (포트 인식) | 채널 B(macOS 끝자리 `1`) 사용. 채널 A 포트는 열지 않음 |
+
+### EEPROM 설정
+
+| 툴 | 지원 | 비고 |
+|---|---|---|
+| `baram.py eeprom` | ✅ **확인** | 기본 방법. 백업·검증·시리얼 자동 부여 |
+| libftdi `ftdi_eeprom` | ✅ | 생성 이미지가 `baram.py`와 같음을 확인 (HW 리비전 태그 제외) |
+| FTDI FT_PROG (Windows) | ✅ | [docs/windows-ft-prog.md](docs/windows-ft-prog.md) |
+
+### 기타 FTDI 툴 (미확인)
+
+FT2232H 채널 A의 표준 핀 배치(ADBUS0~3 = TCK/TDI/TDO/TMS)를 따르므로 아래 툴의 FT2232 설정으로 쓸 수 있을 것으로 예상합니다. 아직 확인하지 않았습니다.
+
+| 툴 | 용도 |
+|---|---|
+| openFPGALoader | FPGA 비트스트림 쓰기 |
+| UrJTAG | 바운더리 스캔 |
+| flashrom, pyftdi | SPI 플래시 읽기·쓰기 (배선 필요) |
+| ESP-IDF OpenOCD | ESP32 JTAG 디버깅 (ESP32의 MTMS/MTDI/MTCK/MTDO를 CN1에 따로 배선해야 함) |
+
+### Keil·pyOCD·probe-rs SWD까지 써야 한다면
+
+이 툴들은 CMSIS-DAP 프로브를 표준으로 지원합니다. 프로브 안의 MCU 펌웨어가 SWD/JTAG를 처리하므로 툴마다 드라이버가 필요 없습니다. FTDI 방식은 펌웨어가 없어 단순하고, hpm_sdk·ESP-Prog·FPGA 툴과 호환이 좋은 대신 ARM 툴 호환성이 약합니다. ARM 툴 호환성이 필요하면 CMSIS-DAP 프로브(예: [CherryDAP](https://github.com/cherry-embedded/CherryDAP), HSLink-Pro)를 함께 쓰거나 별도 보드로 두는 것을 권합니다.
+
 ## R1.0 알려진 사항
 
 | 항목 | 내용 | 대응 |
