@@ -1,0 +1,4 @@
+pyusb>=1.2
+libusb-package>=1.0.26   # libusb DLL 포함 (Windows, brew 없는 macOS)
+pyserial>=3.5
+esptool>=4.7

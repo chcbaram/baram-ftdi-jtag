@@ -1,0 +1,7 @@
+# BARAM-FTDI-JTAG (FT2232HL, 0403:6010)
+# 설치: sudo cp udev/99-baram-jtag.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# 일반 사용자가 OpenOCD·EEPROM 도구로 장치를 열 수 있게 한다.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# 채널 B UART에 고정 이름: /dev/baram-uart-<시리얼>
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ATTRS{product}=="BARAM-FTDI-JTAG", ENV{ID_USB_INTERFACE_NUM}=="01", SYMLINK+="baram-uart-%E{ID_SERIAL_SHORT}"

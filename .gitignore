@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+software/eeprom/backup/
+*.bin
+.DS_Store

@@ -1,0 +1,48 @@
+{
+  // BARAM-FTDI-JTAG VS Code 디버그 예제. 펌웨어 프로젝트의 .vscode/launch.json에 복사해서 쓴다.
+  // 필요: Cortex-Debug 확장(marus25.cortex-debug), OpenOCD 0.12+, 툴체인 GDB
+  // 경로 변수: BARAM_JTAG_ROOT = 이 저장소 경로, HPM_SDK_BASE = hpm_sdk 경로 (환경변수로 설정)
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "HPM5361 (BARAM JTAG)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/output/demo.elf",
+      "gdbPath": "riscv32-unknown-elf-gdb",
+      "searchDir": ["${env:HPM_SDK_BASE}/boards/openocd"],
+      "configFiles": [
+        "${env:BARAM_JTAG_ROOT}/software/openocd/interface/baram-jtag.cfg",
+        "soc/hpm5300.cfg",
+        "boards/hpm5300evk.cfg"
+      ],
+      "runToEntryPoint": "main",
+      "windows": { "gdbPath": "riscv32-unknown-elf-gdb.exe" }
+    },
+    {
+      "name": "ARM Cortex-M (BARAM SWD)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/firmware.elf",
+      "configFiles": [
+        "${env:BARAM_JTAG_ROOT}/software/openocd/interface/baram-swd.cfg",
+        "target/stm32f4x.cfg"
+      ],
+      "runToEntryPoint": "main"
+    },
+    {
+      "name": "GDB 접속만 (OpenOCD는 baram.py로 실행 중)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "external",
+      "gdbTarget": "localhost:3333",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/firmware.elf",
+      "gdbPath": "riscv32-unknown-elf-gdb"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "baram",
+  "owner": { "name": "BARAM" },
+  "plugins": [
+    {
+      "name": "baram-ftdi-jtag",
+      "source": "./",
+      "description": "BARAM-FTDI-JTAG 디버거 도구: EEPROM 설정, OpenOCD(JTAG/SWD), ESP32 다운로드"
+    }
+  ]
+}

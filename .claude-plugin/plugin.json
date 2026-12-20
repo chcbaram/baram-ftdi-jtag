@@ -1,0 +1,9 @@
+{
+  "name": "baram-ftdi-jtag",
+  "version": "0.1.0",
+  "description": "BARAM-FTDI-JTAG(FT2232HL) 디버거: EEPROM 설정, HPM5361 JTAG 디버그·플래시, ARM SWD, ESP32 다운로드",
+  "author": { "name": "BARAM" },
+  "license": "MIT",
+  "repository": "https://github.com/chcbaram/baram-ftdi-jtag",
+  "skills": "./agent/skills/"
+}
