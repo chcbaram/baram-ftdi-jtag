@@ -102,7 +102,7 @@ FT2232H의 MPSSE는 비트를 내보내는 장치라서 JTAG/SWD 처리는 각 �
 
 | 툴 | 지원 | 비고 |
 |---|---|---|
-| esptool, ESP-IDF(`idf.py`), Arduino IDE, PlatformIO | ✅ | DTR/RTS 자동 리셋으로 다운로드 모드 진입. 포트는 `baram.py esp32 port` |
+| esptool, ESP-IDF(`idf.py`), Arduino IDE, PlatformIO | ✅ **확인** (esptool, ESP32-WROOM-32U) | DTR/RTS 자동 리셋으로 버튼 없이 다운로드 모드 진입, 921600 bps 동작. 포트는 `baram.py esp32 port` |
 | 시리얼 터미널 (screen, minicom, PuTTY, baram-term 등) | ✅ **확인** (포트 인식) | 채널 B(macOS 끝자리 `1`) 사용. 채널 A 포트는 열지 않음 |
 
 ### EEPROM 설정
