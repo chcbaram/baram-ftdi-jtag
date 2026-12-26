@@ -4,7 +4,7 @@ FT2232HL 한 칩으로 JTAG(HPM5361, RISC-V)·SWD(ARM)·UART·ESP32 자동 다�
 
 ## 구성
 
-- `hardware/` 회로도 PDF (R1.0 라이트, SCH-JTAG-LIGHT)
+- `hardware/` 회로도 PDF (R1.0 라이트, SCH-JTAG-LIGHT), EasyEDA Pro 프로젝트 `BARAM-FTDI-JTAG/`와 JLCPCB 주문 파일 `production/` (R1.1. CN3 5번 = T_TX, 6번 = T_RX로 R1.0과 반대)
 - `software/tools/baram.py` 모든 작업의 단일 진입점 (macOS·Linux·Windows 공통 Python)
 - `software/openocd/interface/` OpenOCD 인터페이스 설정 (`baram-jtag.cfg`, `baram-swd.cfg`)
 - `software/eeprom/` libftdi용 대체 설정, 제작 이력 `serials.csv`, 백업(`backup/`, git 제외)

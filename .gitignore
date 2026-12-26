@@ -5,3 +5,5 @@ venv/
 software/eeprom/backup/
 *.bin
 .DS_Store
+# EasyEDA 자동 백업
+hardware/*_backup/

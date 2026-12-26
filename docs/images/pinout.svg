@@ -250,5 +250,5 @@
 <rect x="850.7999999999998" y="883" width="16" height="16" rx="3" fill="#e08a1e"/>
 <text x="872.7999999999998" y="896" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#222">ESP32 제어</text>
 <circle cx="48" cy="924" r="4.5" fill="#fff" stroke="#3d1b5c"/>
-<text x="60" y="929" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">1번 핀      * CN3 2번(SWDIO)은 R1.0 실크에 표기가 없음. 회로도 기준 SWDIO = TDO 넷</text>
+<text x="60" y="929" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">1번 핀      * CN3 2번(SWDIO)은 R1.0 실크에 표기가 없음. 회로도 기준 SWDIO = TDO 넷 · R1.1은 CN3 5번 = T_TX, 6번 = T_RX</text>
 </svg>

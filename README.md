@@ -13,7 +13,8 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 | 아래쪽 | 타깃 전원 스위치 3V3_O (OFF / ON) |
 
 - 보드 설명(블록도, 커넥터 핀맵, 동작 원리): <https://claude.ai/artifact/L26kGEZwMS9H4k7LvTErBG>
-- 회로도: [hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf](hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf)
+- 회로도(R1.0): [hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf](hardware/SCH_SCH-JTAG-LIGHT_2026-12-20.pdf)
+- R1.1 설계: EasyEDA Pro 프로젝트 [hardware/BARAM-FTDI-JTAG](hardware/BARAM-FTDI-JTAG), JLCPCB 주문 파일 [hardware/production](hardware/production). 아직 제작해서 확인하지 않았습니다.
 
 ## 커넥터 핀맵
 
@@ -45,8 +46,8 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 | 2 | SWDIO\* |
 | 3 | SWCLK |
 | 4 | GND |
-| 5 | T_RX |
-| 6 | T_TX |
+| 5 | T_RX (R1.1: T_TX) |
+| 6 | T_TX (R1.1: T_RX) |
 
 </td><td>
 
@@ -76,6 +77,7 @@ FT2232HL 한 칩으로 HPM5361(RISC-V) JTAG 디버깅, ARM SWD, 타깃 UART, ESP
 
 - CN1은 HPM5361 타깃 보드의 J1(Molex 53261-1071)과 같은 핀맵이라 1:1 케이블로 연결합니다. JTAG(CN1)와 SWD(CN3)는 신호를 공유하므로 한 번에 하나만 연결합니다.
 - \* R1.0 실크에는 CN3 2번(SWDIO) 표기가 빠져 있습니다. 회로도 기준으로 SWDIO는 TDO 넷(ADBUS2 + 버퍼 U3)에, SWCLK는 TCK에 연결됩니다.
+- **CN3 5번과 6번은 리비전마다 다릅니다.** R1.0은 5 = T_RX, 6 = T_TX이고, R1.1부터 5 = T_TX, 6 = T_RX입니다. STM32 보드의 디버그 커넥터(5 = MCU TX, 6 = MCU RX)와 BARAM-STLINK에 맞춘 순서입니다. R1.0으로 이런 보드의 UART까지 쓰려면 5번과 6번을 바꾼 케이블이 필요합니다. SWD는 1:1 케이블로 됩니다.
 - 핀맵 그림은 [docs/images/gen_pinout.py](docs/images/gen_pinout.py)로 만듭니다. 핀을 고치면 이 스크립트와 위 표를 함께 고칩니다.
 
 ## 지원 툴
@@ -132,13 +134,14 @@ FT2232H 채널 A의 표준 핀 배치(ADBUS0~3 = TCK/TDI/TDO/TMS)를 따르므�
 
 | 항목 | 내용 | 대응 |
 |---|---|---|
-| ACT·USR LED가 희미하게 켜짐 | USB를 꽂은 직후 ACBUS4·ACBUS5가 내부 풀업(약 75kΩ) 입력 상태라 LED에 약 20µA가 흐릅니다. OpenOCD를 한 번 실행하면 핀이 Low로 고정되어 꺼집니다. 동작에는 영향 없음 | 다음 리비전에서 LED 선마다 GND로 10kΩ 풀다운 추가 |
-| CN3(SWD) 2번 실크 누락 | 6핀인데 실크 표기는 5개(TX RX GND TCK 3V3)이고 2번 SWDIO가 빠져 있습니다 | 다음 리비전 실크에 SWDIO 추가 |
+| ACT·USR LED가 희미하게 켜짐 | USB를 꽂은 직후 ACBUS4·ACBUS5가 내부 풀업(약 75kΩ) 입력 상태라 LED에 약 20µA가 흐릅니다. OpenOCD를 한 번 실행하면 핀이 Low로 고정되어 꺼집니다. 동작에는 영향 없음 | R1.1에서 핀 쪽에 GND로 10kΩ 풀다운(R21, R22) 추가 |
+| CN3(SWD) 2번 실크 누락 | 6핀인데 실크 표기는 5개(TX RX GND TCK 3V3)이고 2번 SWDIO가 빠져 있습니다 | R1.1 실크에 추가함 |
+| CN3(SWD) UART 순서 | 5 = T_RX, 6 = T_TX라서 5 = TX, 6 = RX인 타깃과 1:1 케이블로 연결하면 출력끼리 맞닿습니다 | UART를 쓸 때는 5번과 6번을 바꾼 케이블 사용. R1.1에서 순서를 바꿈 |
 
 ## 폴더 구성
 
 ```
-hardware/                 회로도
+hardware/                 회로도 PDF(R1.0), EasyEDA Pro 프로젝트와 주문 파일(R1.1)
 software/
   tools/baram.py          모든 작업을 하는 명령줄 도구 (macOS·Linux·Windows 공통)
   openocd/interface/      OpenOCD 설정: baram-jtag.cfg, baram-swd.cfg

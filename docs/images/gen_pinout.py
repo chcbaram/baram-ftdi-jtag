@@ -189,7 +189,7 @@ for k, label in items:
     text(x + 22, ly, label, 13)
     x += 22 + tw(label, 13) + 26
 pin1_mark(48, ly + 28)
-text(60, ly + 33, "1번 핀      * CN3 2번(SWDIO)은 R1.0 실크에 표기가 없음. 회로도 기준 SWDIO = TDO 넷", 13, "normal", fill="#333")
+text(60, ly + 33, "1번 핀      * CN3 2번(SWDIO)은 R1.0 실크에 표기가 없음. 회로도 기준 SWDIO = TDO 넷 · R1.1은 CN3 5번 = T_TX, 6번 = T_RX", 13, "normal", fill="#333")
 
 add("</svg>")
 open(OUT, "w", encoding="utf-8").write("\n".join(parts))

@@ -1,0 +1,81 @@
+{
+  "name": "BARAM-FTDI-JTAG",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-26 23:25:57",
+  "updated_at": "2026-12-26 23:25:57",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "a1adcb0277fcd868",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "a1adcb0277fcd868",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "c9c4146f2d9b5123": {
+        "uuid": "c9c4146f2d9b5123",
+        "title": "JTAG-LIGHT",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "73585ca9d7b42202": {
+        "uuid": "73585ca9d7b42202",
+        "name": "SCH-JTAG-LIGHT",
+        "board": "c9c4146f2d9b5123",
+        "source": "",
+        "version": "1798295747726",
+        "updateTime": 1798295747726
+      }
+    },
+    "sheets": {
+      "67e7bd42302adb37": {
+        "uuid": "67e7bd42302adb37",
+        "title": "CONNECTOR",
+        "schematic_uuid": "73585ca9d7b42202",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798295084727",
+        "updateTime": 1798295084727
+      },
+      "b29cbb307686cf29": {
+        "uuid": "b29cbb307686cf29",
+        "title": "FTDI",
+        "schematic_uuid": "73585ca9d7b42202",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798295747726",
+        "updateTime": 1798295747726
+      }
+    },
+    "pcbs": {
+      "326da06ae8052838": {
+        "uuid": "326da06ae8052838",
+        "title": "PCB-JTAG-LIGHT",
+        "board": "c9c4146f2d9b5123",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798295763237",
+        "updateTime": 1798295763237
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

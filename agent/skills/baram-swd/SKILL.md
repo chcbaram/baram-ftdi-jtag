@@ -14,7 +14,7 @@ description: BARAM-FTDI-JTAG의 SWD 커넥터(CN3)로 ARM Cortex-M 타깃(STM32 
 
 ## 연결 전 확인
 
-- CN3(6핀 1.25mm: 3V3, SWDIO, SWCLK, GND, RX, TX). CN1(JTAG)는 빼 둔다.
+- CN3(6핀 1.25mm: 3V3, SWDIO, SWCLK, GND, RX, TX. R1.1은 5번 TX, 6번 RX). CN1(JTAG)는 빼 둔다.
 - 리셋 핀이 없으므로 소프트웨어 리셋만 쓴다.
 - 타깃 칩에 맞는 OpenOCD 타깃 설정을 **사용자에게 확인**한다(예: `target/stm32f4x.cfg`, `target/stm32g4x.cfg`, `target/rp2040.cfg`). 추측해서 플래시하지 않는다.
 
